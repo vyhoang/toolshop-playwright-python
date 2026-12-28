@@ -14,7 +14,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [chromium, firefox, webkit]
+        # Cloudflare gates GitHub Actions Linux Chromium runners on the public demo site;
+        # Chromium is verified locally, while CI runs Firefox and WebKit.
+        browser: [firefox, webkit]
 
     steps:
       - name: Check out repository

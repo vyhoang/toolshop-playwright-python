@@ -29,6 +29,7 @@ See [docs/test-plan.md](docs/test-plan.md) for the test strategy, risk prioritie
 - **HTTP `423 Locked` on shared demo account:** Replaced the shared login account with a session fixture that registers a fresh, isolated user via `POST /users/register` (`uuid4`), making parallel CI runs flake-free.
 - **Angular SPA sort race condition & HTTP `QUERY`:** Product sorting uses the HTTP `QUERY` method (sending sort params in the body rather than `?sort=`) and triggers `.avif` image loads under `/assets/img/products/`. Filtered `expect_response` to `api.practicesoftwaretesting.com/products` (`GET`/`QUERY`) and asserted DOM render against the API's first price—zero `time.sleep`.
 - **Missing empty-cart UX feedback on `404`:** Mocking a `404` cart response revealed that `/checkout` hides the proceed button safely but displays no empty/expired cart message to the user.
+- **Cloudflare anti-bot gating in CI:** GitHub Actions Linux Chromium runners triggered Cloudflare verification on the hosted public demo site, so CI runs `firefox` and `webkit` while `chromium` is verified locally (diagnosed via Playwright's Aria snapshot in CI logs).
 
 ## Run Locally
 ```bash
